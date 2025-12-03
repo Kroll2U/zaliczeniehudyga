@@ -8,113 +8,124 @@
     tools:context=".MainActivity"
     android:orientation="vertical"
     android:background="@color/LightSteelBlue"
-    android:layout_margin="20dp"
+
+
     >
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/dane_pracownika"
-
-        android:layout_marginTop="20dp"
-        android:textStyle="bold"/>
-
-    <EditText
-        android:id="@+id/etName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/imi"
-        android:inputType="text"
-        android:textSize="15sp"
-
-        />
-
-    <EditText
-        android:id="@+id/etSurname"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/nazwisko"
-        android:inputType="text"
-        android:textSize="15sp"
-
-        />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:layout_margin="20dp">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:text="Stanowisko: "
-            android:layout_gravity="center_vertical"
-            />
-
-        <Spinner
-            android:id="@+id/spinner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:text="@string/dane_pracownika"
+
+            android:layout_marginTop="20dp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:id="@+id/etName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/imi"
+            android:inputType="text"
+            android:textSize="15sp"
+
             />
+
+        <EditText
+            android:id="@+id/etSurname"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/nazwisko"
+            android:inputType="text"
+            android:textSize="15sp"
+
+            />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="Stanowisko: "
+                android:layout_gravity="center_vertical"
+                />
+
+            <Spinner
+                android:id="@+id/spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/generowanie_has_a"
+            android:textStyle="bold"
+
+            android:layout_marginTop="20dp"/>
+
+        <EditText
+            android:id="@+id/etCharAmount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/ile_znak_w"
+            android:inputType="number"
+            android:textSize="15sp"
+            />
+
+        <CheckBox
+            android:id="@+id/cbLetterSize"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/ma_e_i_du_e_litery"
+
+            />
+
+        <CheckBox
+            android:id="@+id/cbNumbers"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cyfry"
+
+            />
+
+        <CheckBox
+            android:id="@+id/cbSpecialChars"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/znaki_specjalne"
+
+            />
+
+        <Button
+            android:id="@+id/btnGeneratePassword"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/generuj_has_o"
+            android:backgroundTint="@color/SteelBlue"
+            android:layout_gravity="end"/>
+
+        <Button
+            android:id="@+id/btnConfirm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="@color/SteelBlue"
+
+            android:text="@string/zatwierd"/>
+
+
+
     </LinearLayout>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/generowanie_has_a"
-        android:textStyle="bold"
-
-        android:layout_marginTop="20dp"/>
-
-    <EditText
-        android:id="@+id/etCharAmount"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/ile_znak_w"
-        android:inputType="number"
-        android:textSize="15sp"
-/>
-
-    <CheckBox
-        android:id="@+id/cbLetterSize"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/ma_e_i_du_e_litery"
-
-        />
-
-    <CheckBox
-        android:id="@+id/cbNumbers"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/cyfry"
-
-        />
-
-    <CheckBox
-        android:id="@+id/cbSpecialChars"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/znaki_specjalne"
-
-        />
-
-    <Button
-        android:id="@+id/btnGeneratePassword"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/generuj_has_o"
-        android:backgroundTint="@color/SteelBlue"
-        android:layout_gravity="end"/>
-
-    <Button
-        android:id="@+id/btnConfirm"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:backgroundTint="@color/SteelBlue"
-
-        android:text="@string/zatwierd"/>
 
 
 

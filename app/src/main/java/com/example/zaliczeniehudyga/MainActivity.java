@@ -1,6 +1,8 @@
 package com.example.zaliczeniehudyga;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -8,10 +10,13 @@ import android.widget.EditText;
 import android.widget.Spinner;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import java.util.Random;
 
 public class MainActivity extends AppCompatActivity {
     EditText etName;
@@ -46,9 +51,56 @@ public class MainActivity extends AppCompatActivity {
         btnGenerate = findViewById(R.id.btnGeneratePassword);
         btnConfirm = findViewById(R.id.btnConfirm);
 
-////        spinner
-//        String[] elements = {"Kierownik", "Starszy programista", "Młodszy programista", "Tester"};
-//        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, elements);
-//        spinner.setAdapter(spinnerAdapter);
+
+
+        spinner = findViewById(R.id.spinner);
+//      spinner
+        String[] positions = {"Kierownik", "Starszy programista", "Młodszy programista", "Tester"};
+        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, positions);
+        spinner.setAdapter(spinnerAdapter);
+
+        //generowanie hasla
+        String letters = "abcdefghijklmnoprstuwxyz";
+        String allLetters = "ABCDEFGHIJKLMNOPRSTUWXYZ";
+        String numbers = "0123456789";
+        String specialChars = "!@#$%^&*()_+-=";
+        Random r = new Random();
+        StringBuilder newPassword = new StringBuilder();
+
+
+
+        btnGenerate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String charAmountb = etCharAmount.getText().toString();
+                int charAmount;
+                try {
+                    charAmount = Integer.parseInt(charAmountb);
+                }
+                catch (NumberFormatException e) {
+                    charAmount = 0;
+                }
+                StringBuilder activeChars = new StringBuilder("abcdefghijklmnoprstuwxyz");
+                if (cbLetterSize.isChecked()){
+                    activeChars.append(allLetters);
+                } else if (cbNumbers.isChecked()) {
+                    activeChars.append(numbers);
+                } else if (cbSpecialChars.isChecked()) {
+                    activeChars.append(specialChars);
+                }
+                for (int i = 0; i < charAmount -1; i++) {
+                    int j = r.nextInt(activeChars.length()+1);
+                    newPassword.append(activeChars.charAt(j));
+                }
+                AlertDialog.Builder dialog1 = new AlertDialog.Builder(MainActivity.this);
+                dialog1.setMessage(newPassword);
+                dialog1.setTitle("Wygenerowane hasło");
+                dialog1.setPositiveButton("Yes", (DialogInterface.OnClickListener) (dialog, which) -> {
+                    finish();
+                });
+                dialog1.show();
+            }
+        });
+
     }
 }
