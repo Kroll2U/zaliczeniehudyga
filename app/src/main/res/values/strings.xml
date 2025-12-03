@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">zaliczeniehudyga</string>
+    <string name="dane_pracownika">Dane pracownika</string>
+    <string name="imi">Imię</string>
+    <string name="nazwisko">Nazwisko</string>
+    <string name="generowanie_has_a">Generowanie hasła</string>
+    <string name="ile_znak_w">Ile znaków?</string>
+    <string name="ma_e_i_du_e_litery">Małe i duże litery</string>
+    <string name="cyfry">Cyfry</string>
+    <string name="znaki_specjalne">Znaki specjalne</string>
+    <string name="generuj_has_o">Generuj hasło</string>
+    <string name="zatwierd">Zatwierdź</string>
 </resources>

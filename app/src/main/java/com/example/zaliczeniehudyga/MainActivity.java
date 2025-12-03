@@ -1,6 +1,7 @@
 package com.example.zaliczeniehudyga;
 
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -44,5 +45,10 @@ public class MainActivity extends AppCompatActivity {
 
         btnGenerate = findViewById(R.id.btnGeneratePassword);
         btnConfirm = findViewById(R.id.btnConfirm);
+
+////        spinner
+//        String[] elements = {"Kierownik", "Starszy programista", "Młodszy programista", "Tester"};
+//        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, elements);
+//        spinner.setAdapter(spinnerAdapter);
     }
 }
