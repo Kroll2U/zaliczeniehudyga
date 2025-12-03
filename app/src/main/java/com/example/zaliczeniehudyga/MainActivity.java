@@ -3,11 +3,13 @@ package com.example.zaliczeniehudyga;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
@@ -16,6 +18,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.Arrays;
 import java.util.Random;
 
 public class MainActivity extends AppCompatActivity {
@@ -28,6 +31,8 @@ public class MainActivity extends AppCompatActivity {
     CheckBox cbSpecialChars;
     Button btnGenerate;
     Button btnConfirm;
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,9 +60,24 @@ public class MainActivity extends AppCompatActivity {
 
         spinner = findViewById(R.id.spinner);
 //      spinner
+        final String[] activePos = new String[1];
         String[] positions = {"Kierownik", "Starszy programista", "Młodszy programista", "Tester"};
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, positions);
         spinner.setAdapter(spinnerAdapter);
+
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
+                activePos[0] = positions[position];
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parentView) {
+
+            }
+
+        });
+
 
         //generowanie hasla
         String letters = "abcdefghijklmnoprstuwxyz";
@@ -72,6 +92,7 @@ public class MainActivity extends AppCompatActivity {
         btnGenerate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                newPassword.setLength(0);
                 String charAmountb = etCharAmount.getText().toString();
                 int charAmount;
                 try {
@@ -80,6 +101,7 @@ public class MainActivity extends AppCompatActivity {
                 catch (NumberFormatException e) {
                     charAmount = 0;
                 }
+
                 StringBuilder activeChars = new StringBuilder("abcdefghijklmnoprstuwxyz");
                 if (cbLetterSize.isChecked()){
                     activeChars.append(allLetters);
@@ -88,19 +110,41 @@ public class MainActivity extends AppCompatActivity {
                 } else if (cbSpecialChars.isChecked()) {
                     activeChars.append(specialChars);
                 }
-                for (int i = 0; i < charAmount -1; i++) {
+                for (int i = 0; i < charAmount; i++) {
                     int j = r.nextInt(activeChars.length()+1);
                     newPassword.append(activeChars.charAt(j));
                 }
                 AlertDialog.Builder dialog1 = new AlertDialog.Builder(MainActivity.this);
                 dialog1.setMessage(newPassword);
                 dialog1.setTitle("Wygenerowane hasło");
-                dialog1.setPositiveButton("Yes", (DialogInterface.OnClickListener) (dialog, which) -> {
-                    finish();
-                });
                 dialog1.show();
             }
         });
 
+        btnConfirm.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                String nameValue = etName.getText().toString();
+                String surnameValue = etSurname.getText().toString();
+                String pos = activePos[0];
+
+                if (nameValue.isEmpty() || surnameValue.isEmpty() || pos.isEmpty()){
+                    Toast.makeText(MainActivity.this, "Wprowadz poprawne dane", Toast.LENGTH_SHORT).show();
+                } else {
+
+                    AlertDialog.Builder dialog2 = new AlertDialog.Builder(MainActivity.this);
+                    dialog2.setMessage("Imię: " + nameValue + "\n Nazwisko: " + surnameValue + "\n Stanowisko: " + pos + "\n Hasło: " + newPassword);
+                    dialog2.setTitle("Dane pracownika");
+                    dialog2.setPositiveButton("Yes", (DialogInterface.OnClickListener) (dialog, which) -> {
+                        finish();
+                    });
+                    dialog2.show();
+                }
+
+            }
+        });
+
     }
+
 }
